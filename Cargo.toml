@@ -1,0 +1,14 @@
+[package]
+name = "bayesopt-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bayesian optimization core: GP surrogate, acquisition functions, hard-constraint candidate filtering, deterministic experiment ledger"
+repository = "https://github.com/SuperInstance/bayesopt-core"
+homepage = "https://github.com/SuperInstance/bayesopt-core"
+documentation = "https://docs.rs/bayesopt-core"
+readme = "README.md"
+keywords = ["bayesian-optimization", "gaussian-process", "acquisition", "experiments"]
+categories = ["science", "mathematics", "algorithms"]
+
+[dependencies]
