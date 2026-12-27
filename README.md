@@ -70,7 +70,9 @@ let (best_x, best_y) = opt.best().unwrap();
 - Exact GP inference is O(n³) in observations; practical to a few
   thousand. No sparse/inducing-point approximations yet.
 - Hyperparameters (lengthscales, noise) are caller-supplied; no marginal-
-  likelihood fitting yet. Signal variance is scaled to observed spread.
+  likelihood fitting yet. Inputs are scaled to the unit cube and outputs
+  standardized internally, so lengthscales are in normalized units
+  (0.2–0.3 is a sane start) and signal variance is 1.
 - Acquisition optimization is sampling + local refinement, not gradient
   based; in high dimensions (>~20) raise `with_candidates`.
 - Single-objective only; no multi-objective (qEHVI) or batch (qEI)
@@ -86,5 +88,13 @@ Part of the SuperInstance constraint-theory programme: the ledger is the
 experiment record (see synergy-brainstorming), hard constraints are budget
 boundaries in the conservation-core sense, and deterministic replay is the
 same discipline as the proving-ground checksums across the fleet.
+
+## Proving ground
+
+Branin–Hoo (true min 0.3979), 60 evaluations, seed 20261227, Matérn-5/2
+lengthscale 0.25: best **0.9949**. Honest reading: the loop works and
+improves monotonically, but fixed hyperparameters leave value on the
+table versus BoTorch's fitted GPs — marginal-likelihood fitting is the
+first upgrade that matters.
 
 MIT licensed.
