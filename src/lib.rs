@@ -23,6 +23,7 @@
 //! assert!(best_y < 0.5, "best {best_y} at {best_x:?}");
 //! ```
 
+#![forbid(unsafe_code)]
 /// Deterministic RNG (SplitMix64). Suggestions must replay exactly.
 #[derive(Clone, Debug)]
 pub struct Rng(u64);
@@ -420,6 +421,19 @@ impl BayesOpt {
             }
         }
         self.bounds.iter().map(|(lo, hi)| 0.5 * (lo + hi)).collect()
+    }
+}
+
+impl BayesOpt {
+    /// Lego stud: worst bound violation among observed points (0.0 = inside).
+    pub fn max_constraint_error(&self) -> f64 {
+        let mut worst = 0.0f64;
+        for obs in &self.ledger {
+            for (v, (lo, hi)) in obs.x.iter().zip(self.bounds.iter()) {
+                worst = worst.max((lo - v).max(v - hi).max(0.0));
+            }
+        }
+        worst
     }
 }
 
