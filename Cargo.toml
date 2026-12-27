@@ -8,7 +8,7 @@ repository = "https://github.com/SuperInstance/bayesopt-core"
 homepage = "https://github.com/SuperInstance/bayesopt-core"
 documentation = "https://docs.rs/bayesopt-core"
 readme = "README.md"
-keywords = ["bayesian-optimization", "gaussian-process", "acquisition", "experiments"]
+keywords = ["bayesian-opt", "gaussian-process", "acquisition", "experiments"]
 categories = ["science", "mathematics", "algorithms"]
 
 [dependencies]
